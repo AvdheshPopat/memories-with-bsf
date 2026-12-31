@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little 2026 Archive 💜</title>
+<style>
+:root{--ink:#30283d;--muted:#776b87;--lav:#eee8fb;--lav2:#d9c9f5;--purple:#8062b5;--pink:#f4d9e8;--paper:#fffaff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#f7efff,#eee8fb 55%,#fcecf5);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.screen{display:none;min-height:100vh;padding:28px 18px 44px}
+.screen.active{display:flex;align-items:center;justify-content:center}
+.wrap{width:min(980px,100%);margin:auto;text-align:center}
+.eyebrow{font:700 11px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(42px,8vw,78px);line-height:.98;margin:16px 0;color:#4c3b68}
+h2{font-size:clamp(32px,6vw,52px);margin:10px 0 12px;color:#4c3b68}
+.sub{font:15px/1.7 Arial,sans-serif;color:var(--muted);max-width:570px;margin:0 auto}
+.cd-button{border:0;background:none;padding:0;margin:30px auto 15px;display:block}
+.cd{width:220px;height:220px;border-radius:50%;display:grid;place-items:center;position:relative;margin:auto;background:repeating-radial-gradient(circle,#302b38 0 2px,#17151c 3px 5px);box-shadow:0 12px 35px #65508055,0 0 0 9px #ffffff88;animation:spin 7s linear infinite}
+.cd:before{content:"";position:absolute;width:47%;height:47%;border-radius:50%;background:conic-gradient(#f5c6dc,#a98cda,#e9d7fb,#c49ad7,#f5c6dc);border:3px solid #fff}
+.cd-label{z-index:1;width:38%;height:38%;border-radius:50%;background:#fff9ff;display:grid;place-items:center;font:800 10px/1.4 Arial,sans-serif;letter-spacing:1px;color:#59446f}
+.cd-hole{position:absolute;z-index:2;width:9px;height:9px;border-radius:50%;background:#30283d}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tap{border:1px solid #a98cda;border-radius:30px;background:#fff9ff;padding:12px 22px;color:#59446f;font:700 12px Arial,sans-serif;letter-spacing:1px}
+.tiny{font:11px Arial,sans-serif;color:#887c96;margin-top:22px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:30px auto 0;max-width:780px}
+.menu button{min-height:150px;border:1px solid #ded1ef;border-radius:22px;background:#fffaffd9;padding:22px 12px;color:#514064;box-shadow:0 8px 22px #6c548515;transition:.2s}
+.menu button:hover{transform:translateY(-5px);background:#fff}
+.menu .emoji{display:block;font-size:32px;margin-bottom:13px}
+.menu strong{display:block;font:700 15px Arial,sans-serif}
+.menu small{display:block;font:12px/1.5 Arial,sans-serif;color:#887c96;margin-top:8px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 auto 25px;max-width:980px}
+.back,.music{border:1px solid #d8c9e9;background:#fffaff;border-radius:22px;padding:9px 14px;color:#59446f;font:700 11px Arial,sans-serif}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:25px auto 0;max-width:980px}
+.memory{border:1px solid #ded1ef;border-radius:16px;background:#fffaff;padding:8px;box-shadow:0 5px 16px #6c548512;overflow:hidden}
+.memory img,.memory video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:linear-gradient(135deg,#e7dafa,#f7dce9)}
+.memory figcaption{font:11px Arial,sans-serif;color:#766a85;padding:9px 2px 3px}
+.note{max-width:650px;margin:25px auto;background:#fffaff;border:1px solid #e0d3ef;border-radius:22px;padding:clamp(22px,5vw,42px);text-align:left;box-shadow:0 12px 35px #65508012} .memory img {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(25, 18, 35, 0.94);
+  align-items: center;
+  justify-content: center;
+  padding: 50px 60px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 10px 50px #0008;
+}
+
+.lightbox button {
+  position: absolute;
+  border: 0;
+  border-radius: 50%;
+  background: #fffaff;
+  color: #59446f;
+  width: 42px;
+  height: 42px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.lightbox-close {
+  top: 18px;
+  right: 20px;
+}
+
+.lightbox-prev {
+  left: 12px;
+}
+
+.lightbox-next {
+  right: 12px;
+}
+.note p{font:16px/1.9 Georgia,serif;color:#5d526b}
+.sign{text-align:right!important;font-style:italic}
+@media(max-width:650px){.menu{grid-template-columns:1fr;max-width:360px}.menu button{min-height:115px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.screen{padding:20px 12px 35px}.cd{width:190px;height:190px}}
+</style>
+</head>
+<body>
+<section class="screen active" id="intro">
+ <div class="wrap">
+  <div class="eyebrow">a tiny archive · 2026</div>
+  <h1>Our Little<br>Memory Lane.</h1>
+  <p class="sub">A collection of random days, favourite moments and the kind of memories that deserve their own little corner.</p>
+  <button class="cd-button" id="startButton" aria-label="Play the CD and enter">
+   <span class="cd"><span class="cd-label">OUR<br>2026 MIX</span><span class="cd-hole"></span></span>
+  </button>
+  <button class="tap" id="startText">▶ PLAY OUR LITTLE MIX</button>
+  <div class="tiny">Best friends. Questionable decisions. Excellent memories.</div>
+  <audio id="introSong" src="intro-song.mp3" preload="auto" loop></audio>
+ </div>
+</section>
+
+<section class="screen" id="home">
+ <div class="wrap">
+  <div class="eyebrow">open a little memory</div>
+  <h2>Where should we go?</h2>
+  <p class="sub">Two little doors. Pick one.</p>
+  <div class="menu">
+   <button onclick="showPage('memories')"><span class="emoji">📸</span><strong>The Memories</strong><small>Teri gandi photos</small></button>
+   <button onclick="showPage('note')"><span class="emoji">💌</span><strong>A Little Note</strong><small>A few words from me.</small></button>
+  </div>
+  <div style="margin-top:28px"><button class="music" id="musicToggle">♫ Music: on</button></div>
+ </div>
+</section>
+
+<section class="screen" id="memories">
+ <div class="wrap">
+  <div class="topline"><button class="back" onclick="showPage('home')">← BACK</button><button class="music" id="musicToggle2">♫ Music: on</button></div>
+  <div class="eyebrow">the camera roll deserves a museum</div>
+  <h2>Too many stories/TEA/Gossips.</h2>
+  <div class="gallery" id="gallery"></div>
+ </div>
+</section>
+
+
+
+<section class="screen" id="note">
+ <div class="wrap">
+  <div class="topline"><button class="back" onclick="showPage('home')">← BACK</button><button class="music" id="musicToggle4">♫ Music: on</button></div>
+  <div class="eyebrow">one last thing</div>
+  <h2>A little note for you.</h2>
+  <div class="note">
+   <p id="messageText">Thank You ADEE for being with me as the best companion I could ever have. Sorry agar iss saal meri boli hui koi chiz buri lagi ho to (not sorry for teri gandi photos). Naya saal aa rha, aur maza karege. Logo ki bitching is must. ISS SAAL PLEASE AUR PHOTOS LEGE, meri hawa nikal gayi apni photos dhundne me.</p>
+   <p class="sign" id="messageSign">—BY WHATEVER YOU CALL ME</p>
+  </div>
+ </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="closePhoto">×</button>
+  <button class="lightbox-prev" id="prevPhoto">‹</button>
+  <img id="largePhoto" src="" alt="Memory photo">
+  <button class="lightbox-next" id="nextPhoto">›</button>
+</div>
+
+<script>
+const introSong=document.getElementById('introSong');
+let musicOn=true;
+const gallery=document.getElementById('gallery');
+
+for(let i=1;i<=18;i++){
+ const n=String(i).padStart(2,'0');
+ const fig=document.createElement('figure');
+ fig.className='memory';
+ const img=document.createElement('img');
+ img.src=`media/photo-${n}.jpg`;
+ img.alt=`Memory photo ${i}`;
+ img.loading='lazy';
+ img.onerror=()=>{img.alt=`Add media/photo-${n}.jpg`;img.style.padding='20px';img.style.color='#59446f';};
+ const cap=document.createElement('figcaption');
+ cap.textContent=`Memory ${n}`;
+ fig.append(img,cap);gallery.append(fig);
+}
+for(let i=1;i<=2;i++){
+ const n=String(i).padStart(2,'0');
+ const fig=document.createElement('figure');
+ fig.className='memory';
+ const video=document.createElement('video');
+ video.controls=true;video.preload='metadata';video.src=`media/clip-${n}.mp4`;
+ video.onerror=()=>{video.poster='';};
+ const cap=document.createElement('figcaption');
+ cap.textContent=`A little video · ${n}`;
+ fig.append(video,cap);gallery.append(fig);
+}
+
+// PHOTO VIEWER
+const lightbox = document.getElementById('lightbox');
+const largePhoto = document.getElementById('largePhoto');
+
+const photos = Array.from(
+  gallery.querySelectorAll('.memory img')
+);
+
+let currentPhoto = 0;
+
+function openPhoto(index) {
+  currentPhoto = (index + photos.length) % photos.length;
+
+  largePhoto.src = photos[currentPhoto].src;
+  largePhoto.alt = photos[currentPhoto].alt;
+
+  lightbox.classList.add('open');
+}
+
+function closePhoto() {
+  lightbox.classList.remove('open');
+  largePhoto.src = '';
+}
+
+function nextPhoto() {
+  openPhoto(currentPhoto + 1);
+}
+
+function prevPhoto() {
+  openPhoto(currentPhoto - 1);
+}
+
+photos.forEach((photo, index) => {
+  photo.addEventListener('click', () => openPhoto(index));
+});
+
+document.getElementById('closePhoto')
+  .addEventListener('click', closePhoto);
+
+document.getElementById('nextPhoto')
+  .addEventListener('click', nextPhoto);
+
+document.getElementById('prevPhoto')
+  .addEventListener('click', prevPhoto);
+
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) closePhoto();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('open')) return;
+
+  if (e.key === 'Escape') closePhoto();
+  if (e.key === 'ArrowRight') nextPhoto();
+  if (e.key === 'ArrowLeft') prevPhoto();
+});
+
+function startSite(){
+ introSong.volume=.85;
+ introSong.play().catch(()=>{});
+ showPage('home');
+}
+document.getElementById('startButton').addEventListener('click',startSite);
+document.getElementById('startText').addEventListener('click',startSite);
+
+function showPage(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id!=='intro' && introSong && !introSong.paused) introSong.volume=.22;
+}
+function toggleMusic(){
+ if(!introSong)return;
+ if(musicOn){introSong.pause();musicOn=false;}
+ else{introSong.volume=.22;introSong.play().catch(()=>{});musicOn=true;}
+ document.querySelectorAll('.music').forEach(b=>b.textContent=`♫ Music: ${musicOn?'on':'off'}`);
+}
+document.querySelectorAll('.music').forEach(b=>b.addEventListener('click',toggleMusic));
+</script>
+</body>
+</html>
